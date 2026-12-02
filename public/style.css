@@ -1,9 +1,6 @@
 :root{font:16px/1.5 system-ui,sans-serif;color:#142520;background:#eef3ef;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0}
-header{background:#17362c;color:white}
-.brand{max-width:1160px;margin:auto;padding:21px 28px;display:flex;align-items:center;gap:12px;font-weight:650}
-.brand span{background:#c9eb87;color:#17362c;border-radius:9px;width:33px;height:33px;display:grid;place-items:center}
 main{max-width:1160px;margin:auto;padding:58px 28px;display:grid;grid-template-columns:minmax(0, .8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,88px);align-items:start}
 .intro{padding-top:30px}
 h1{font-size:clamp(3rem,6.6vw,5.25rem);letter-spacing:-.07em;line-height:.98;margin:0 0 25px}
@@ -26,5 +23,5 @@ button:disabled{opacity:.62;cursor:default}
 #status{margin:12px 0 0;color:#235641;font-size:.94rem}
 #status:empty{margin:0}
 #status[data-error]{color:#a02231}
-@media(max-width:760px){main{grid-template-columns:1fr;padding:26px 18px 36px;gap:20px}.intro{padding:0}h1 br{display:none}h1{margin-bottom:13px}.intro p{margin:0;max-width:48ch}.brand{padding-inline:18px}}
+@media(max-width:760px){main{grid-template-columns:1fr;padding:26px 18px 36px;gap:20px}.intro{padding:0}h1 br{display:none}h1{margin-bottom:13px}.intro p{margin:0;max-width:48ch}}
 @media(max-width:475px){.grid{grid-template-columns:1fr}}

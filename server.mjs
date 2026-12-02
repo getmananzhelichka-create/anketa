@@ -113,7 +113,7 @@ export function makeServer(env = process.env, telegramFetch = fetch) {
       if (errors) return reply(res, 400, errors);
       if (data.website) return reply(res, 400, {error: 'Не удалось отправить заявку.'});
       const lines = [
-        'Новая заявка · Эксперт-Центр',
+        'Новая заявка',
         'Имя: ' + data.name.trim(),
         'ИНН: ' + data.inn,
         'Телефон: ' + data.phone.trim()
