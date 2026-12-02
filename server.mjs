@@ -121,16 +121,28 @@ export function makeServer(env = process.env, telegramFetch = fetch) {
       if (data.work?.trim()) lines.push('Вид работ: ' + data.work.trim());
       if (data.orders?.trim()) lines.push('Интересующие заказы: ' + data.orders.trim());
       lines.push('Согласие: да', 'Время UTC: ' + new Date().toISOString());
-      const telegram = await telegramFetch('https://api.telegram.org/bot' + token + '/sendMessage', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({
-          chat_id: chatId, text: lines.join('\n'), protect_content: true,
-          link_preview_options: {is_disabled: true}
-        }),
-        signal: AbortSignal.timeout(8000)
-      });
-      if (!telegram.ok || (await telegram.json()).ok !== true) return reply(res, 502, {error: sendError});
+      let telegram;
+      try {
+        telegram = await telegramFetch('https://api.telegram.org/bot' + token + '/sendMessage', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            chat_id: chatId, text: lines.join('\n'), protect_content: true,
+            link_preview_options: {is_disabled: true}
+          }),
+          signal: AbortSignal.timeout(8000)
+        });
+      } catch (error) {
+        const reason = error?.name === 'TimeoutError' ? 'timeout' : 'connection';
+        console.warn('Telegram delivery:', reason);
+        return reply(res, 502, {error: sendError});
+      }
+      const result = await telegram.json().catch(() => null);
+      if (!telegram.ok || result?.ok !== true) {
+        const chatMissing = result?.description === 'Bad Request: chat not found';
+        console.warn('Telegram delivery: status', telegram.status, chatMissing ? 'chat-not-found' : '');
+        return reply(res, 502, {error: sendError});
+      }
       return reply(res, 200, {ok: true});
     } catch {
       if (!res.headersSent && !res.destroyed) reply(res, 502, {error: sendError});
