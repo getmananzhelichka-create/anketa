@@ -13,12 +13,6 @@ async function loadConfig() {
     const response = await fetch('/api/config');
     if (!response.ok) throw new Error();
     config = await response.json();
-    for (const [id, url] of [['terms', config.consentUrl], ['privacy', config.privacyUrl]]) {
-      if (!url) continue;
-      const link = document.getElementById(id);
-      link.href = url;
-      link.hidden = false;
-    }
     if (!config.enabled) {
       show('Приём заявок пока недоступен.');
       return;
@@ -34,7 +28,6 @@ form.addEventListener('submit', async (event) => {
   if (!config?.enabled || button.disabled) return;
   const data = Object.fromEntries(new FormData(form));
   data.consent = form.elements.consent.checked;
-  data.consentVersion = config.consentVersion;
   button.disabled = true;
   show('Отправляем заявку…');
   try {

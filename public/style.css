@@ -19,8 +19,6 @@ small{font-size:.8rem;color:#51665d;font-weight:400;margin-left:4px}
 textarea{resize:vertical;min-height:84px}
 .consent{display:flex;gap:10px;align-items:flex-start;margin:18px 0}
 .consent input{width:18px;height:18px;margin:3px 0 0;flex:none;accent-color:#245843}
-.consent a{font-size:.86rem;color:#245843;margin-right:12px;display:inline-block}
-.consent a[hidden]{display:none}
 :focus-visible{outline:3px solid #367458;outline-offset:3px}
 button{font:inherit;font-weight:650;color:white;background:#235641;border:0;border-radius:10px;padding:12px 19px;width:100%;cursor:pointer}
 button:hover:enabled{background:#173c2e}

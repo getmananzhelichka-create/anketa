@@ -33,7 +33,7 @@ function reply(res, status, body, type = 'application/json') {
   res.end(type === 'application/json' ? JSON.stringify(body) : body);
 }
 
-function validate(data, version) {
+function validate(data) {
   if (!data || typeof data !== 'object' || Array.isArray(data)) return {error: 'Проверьте данные заявки.'};
   const {name, inn, phone, work = '', orders = ''} = data;
   if (typeof name !== 'string' || !name.trim() || name.length > 100 || /[\r\n]/.test(name)) {
@@ -49,19 +49,14 @@ function validate(data, version) {
   if (typeof work !== 'string' || work.length > 200) return {field: 'work', error: 'Сократите вид работ до 200 символов.'};
   if (typeof orders !== 'string' || orders.length > 1000) return {field: 'orders', error: 'Сократите описание заказа до 1000 символов.'};
   if (data.consent !== true) return {field: 'consent', error: 'Подтвердите согласие на обработку данных.'};
-  if (data.consentVersion !== version) return {error: 'Текст согласия обновился. Обновите страницу.'};
 }
 
 export function makeServer(env = process.env, telegramFetch = fetch) {
   const token = env.TELEGRAM_BOT_TOKEN?.trim();
   const chatId = env.TELEGRAM_CHAT_ID?.trim();
-  const consentUrl = httpsUrl(env.CONSENT_URL);
-  const privacyUrl = httpsUrl(env.PRIVACY_URL);
-  const consentVersion = env.CONSENT_VERSION?.trim() || '';
   const onRender = env.RENDER === 'true' && env.RENDER_SERVICE_TYPE === 'web';
   const siteOrigin = httpsUrl(env.PUBLIC_ORIGIN || (onRender && env.RENDER_EXTERNAL_URL)).replace(/\/$/, '');
-  const enabled = Boolean(/^\d+:[\w-]+$/.test(token || '') && /^[1-9]\d*$/.test(chatId || '') &&
-    consentUrl && privacyUrl && consentVersion && consentVersion.length <= 80 && !/[\r\n]/.test(consentVersion));
+  const enabled = /^\d+:[\w-]+$/.test(token || '') && /^[1-9]\d*$/.test(chatId || '');
   const attempts = new Map();
   const windowMs = 60_000;
 
@@ -73,7 +68,7 @@ export function makeServer(env = process.env, telegramFetch = fetch) {
         return reply(res, 200, await readFile(new URL('./public/' + file, import.meta.url)), type);
       }
       if (req.method === 'GET' && req.url === '/api/config') {
-        return reply(res, 200, {enabled, consentUrl, privacyUrl, consentVersion});
+        return reply(res, 200, {enabled});
       }
       if (req.method !== 'POST' || req.url !== '/api/request') return reply(res, 404, {error: 'Страница не найдена.'});
       if (!enabled) return reply(res, 503, {error: unavailable});
@@ -114,7 +109,7 @@ export function makeServer(env = process.env, telegramFetch = fetch) {
       } catch {
         return reply(res, 400, {error: 'Не удалось прочитать заявку.'});
       }
-      const errors = validate(data, consentVersion);
+      const errors = validate(data);
       if (errors) return reply(res, 400, errors);
       if (data.website) return reply(res, 400, {error: 'Не удалось отправить заявку.'});
       const lines = [
@@ -125,7 +120,7 @@ export function makeServer(env = process.env, telegramFetch = fetch) {
       ];
       if (data.work?.trim()) lines.push('Вид работ: ' + data.work.trim());
       if (data.orders?.trim()) lines.push('Интересующие заказы: ' + data.orders.trim());
-      lines.push('Согласие: да', 'Редакция: ' + consentVersion, 'Время UTC: ' + new Date().toISOString());
+      lines.push('Согласие: да', 'Время UTC: ' + new Date().toISOString());
       const telegram = await telegramFetch('https://api.telegram.org/bot' + token + '/sendMessage', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
