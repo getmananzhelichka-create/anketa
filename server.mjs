@@ -62,15 +62,16 @@ export function makeServer(env = process.env, telegramFetch = fetch) {
 
   return createServer({requestTimeout: 15_000, headersTimeout: 10_000}, async (req, res) => {
     try {
-      if (req.method === 'GET' && req.url === '/health') return reply(res, 200, {ok: true});
-      if (req.method === 'GET' && assets.has(req.url)) {
-        const [file, type] = assets.get(req.url);
+      const path = req.url.split('?', 1)[0];
+      if (req.method === 'GET' && path === '/health') return reply(res, 200, {ok: true});
+      if (req.method === 'GET' && assets.has(path)) {
+        const [file, type] = assets.get(path);
         return reply(res, 200, await readFile(new URL('./public/' + file, import.meta.url)), type);
       }
-      if (req.method === 'GET' && req.url === '/api/config') {
+      if (req.method === 'GET' && path === '/api/config') {
         return reply(res, 200, {enabled});
       }
-      if (req.method !== 'POST' || req.url !== '/api/request') return reply(res, 404, {error: 'Страница не найдена.'});
+      if (req.method !== 'POST' || path !== '/api/request') return reply(res, 404, {error: 'Страница не найдена.'});
       if (!enabled) return reply(res, 503, {error: unavailable});
       if (req.headers['sec-fetch-site'] === 'cross-site' || (siteOrigin && req.headers.origin !== siteOrigin)) {
         return reply(res, 403, {error: 'Отправьте заявку со страницы анкеты.'});
