@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Заявка на работы · Эксперт-Центр</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/form.js" defer></script>
+</head>
+<body>
+<header><div class="brand"><span aria-hidden="true">Э</span> Эксперт-Центр</div></header>
+<main>
+  <section class="intro">
+    <h1>Заявка<br> на работы</h1>
+    <p>Оставьте контактные данные и расскажите, какие работы вам нужны. Мы свяжемся с вами по указанному телефону.</p>
+  </section>
+  <form id="request">
+    <h2>Контактные данные</h2>
+    <p class="hint">Поля со звёздочкой обязательны</p>
+    <div class="grid">
+      <label class="wide">Имя *<input name="name" autocomplete="given-name" maxlength="100" required placeholder="Как к вам обращаться"></label>
+      <label>ИНН *<input name="inn" inputmode="numeric" pattern="[0-9]{10}|[0-9]{12}" maxlength="12" title="10 или 12 цифр" required placeholder="10 или 12 цифр"></label>
+      <label>Телефон *<input name="phone" type="tel" autocomplete="tel" maxlength="32" required placeholder="+7 (___) ___-__-__"></label>
+    </div>
+    <h2 class="details">О работах</h2>
+    <div class="grid">
+      <label class="wide">Вид работ <small>необязательно</small><input name="work" maxlength="200" placeholder="Укажите вид работ"></label>
+      <label class="wide">Интересующие заказы <small>необязательно</small><textarea name="orders" rows="3" maxlength="1000" placeholder="Кратко опишите задачу"></textarea></label>
+    </div>
+    <div hidden><label>Сайт<input name="website" autocomplete="off" tabindex="-1"></label></div>
+    <div class="consent">
+      <input id="consent" name="consent" type="checkbox" required>
+      <div><label for="consent">Соглашаюсь на обработку персональных данных.</label>
+      <a id="terms" hidden target="_blank" rel="noopener noreferrer">Текст согласия</a><a id="privacy" hidden target="_blank" rel="noopener noreferrer">Политика обработки данных</a></div>
+    </div>
+    <button disabled>Отправить заявку</button>
+    <p id="status" role="status" aria-live="polite"></p>
+    <noscript>Для отправки заявки включите JavaScript.</noscript>
+  </form>
+</main>
+</body>
+</html>

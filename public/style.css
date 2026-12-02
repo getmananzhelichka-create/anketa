@@ -1,0 +1,32 @@
+:root{font:16px/1.5 system-ui,sans-serif;color:#142520;background:#eef3ef;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0}
+header{background:#17362c;color:white}
+.brand{max-width:1160px;margin:auto;padding:21px 28px;display:flex;align-items:center;gap:12px;font-weight:650}
+.brand span{background:#c9eb87;color:#17362c;border-radius:9px;width:33px;height:33px;display:grid;place-items:center}
+main{max-width:1160px;margin:auto;padding:58px 28px;display:grid;grid-template-columns:minmax(0, .8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,88px);align-items:start}
+.intro{padding-top:30px}
+h1{font-size:clamp(3rem,6.6vw,5.25rem);letter-spacing:-.07em;line-height:.98;margin:0 0 25px}
+.intro p{max-width:32ch;color:#425b51;font-size:1.13rem}
+form{background:white;border:1px solid #d5e0d9;border-radius:24px;padding:clamp(20px,4vw,36px);box-shadow:0 16px 44px #17362c0d}
+h2{font-size:1.25rem;margin:0}.hint{margin:4px 0 20px;color:#51665d;font-size:.9rem}
+.details{margin:23px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 15px}
+.wide{grid-column:1/-1}
+label{font-size:.92rem;font-weight:600}
+small{font-size:.8rem;color:#51665d;font-weight:400;margin-left:4px}
+.grid input,textarea{width:100%;margin-top:5px;border:1px solid #aebfb5;border-radius:10px;padding:11px 12px;background:#fbfdfb;color:inherit;font:inherit;font-size:1rem}
+textarea{resize:vertical;min-height:84px}
+.consent{display:flex;gap:10px;align-items:flex-start;margin:18px 0}
+.consent input{width:18px;height:18px;margin:3px 0 0;flex:none;accent-color:#245843}
+.consent a{font-size:.86rem;color:#245843;margin-right:12px;display:inline-block}
+.consent a[hidden]{display:none}
+:focus-visible{outline:3px solid #367458;outline-offset:3px}
+button{font:inherit;font-weight:650;color:white;background:#235641;border:0;border-radius:10px;padding:12px 19px;width:100%;cursor:pointer}
+button:hover:enabled{background:#173c2e}
+button:disabled{opacity:.62;cursor:default}
+#status{margin:12px 0 0;color:#235641;font-size:.94rem}
+#status:empty{margin:0}
+#status[data-error]{color:#a02231}
+@media(max-width:760px){main{grid-template-columns:1fr;padding:26px 18px 36px;gap:20px}.intro{padding:0}h1 br{display:none}h1{margin-bottom:13px}.intro p{margin:0;max-width:48ch}.brand{padding-inline:18px}}
+@media(max-width:475px){.grid{grid-template-columns:1fr}}
